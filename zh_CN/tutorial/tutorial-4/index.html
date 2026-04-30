@@ -59,7 +59,7 @@
       
       
       <link rel="icon" href="../../assets/images/brutus-256.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -406,7 +406,7 @@ aria-label="页眉"
 </div>
       
     
-  </nav>
+    </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -1642,10 +1642,10 @@ aria-label="页眉"
 <p>让我们添加一个对话框来说 "你好"，而不是写入控制台。修改 <code>say_hello</code> 回调，使它看起来像这样：：</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
     <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-        <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Hi there!&quot;</span><span class="p">,</span>
-        <span class="p">)</span>
+ <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+ <span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+ <span class="s2">&quot;Hi there!&quot;</span><span class="p">,</span>
+ <span class="p">)</span>
     <span class="p">)</span>
 </code></pre></div>
 <p>我们需要使用 "async "方法，以便在显示对话框时，应用程序的其他部分能够继续运行。现在不用太在意这个细节，我们会在【教程
@@ -1684,44 +1684,44 @@ aria-label="页眉"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>update
 
-<span class="go">[helloworld] Updating application code...</span>
-<span class="go">Installing src/helloworld... done</span>
+<span class="go">[helloworld] 正在更新应用程序代码...</span>
+<span class="go">正在安装 src/helloworld... 完成</span>
 
-<span class="go">[helloworld] Removing unneeded app content...</span>
-<span class="go">Removing unneeded app bundle content... done</span>
+<span class="go">[helloworld] 正在移除不需要的应用程序内容...</span>
+<span class="go">正在移除不需要的应用程序包内容... 完成</span>
 
-<span class="go">[helloworld] Application updated.</span>
+<span class="go">[helloworld] 应用程序已更新。</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>update
 
-<span class="go">[helloworld] Finalizing application configuration...</span>
-<span class="go">Targeting ubuntu:jammy (Vendor base debian)</span>
-<span class="go">Determining glibc version... done</span>
-<span class="go">Targeting glibc 2.35</span>
-<span class="go">Targeting Python3.10</span>
+<span class="go">[helloworld] 正在完成应用程序配置...</span>
+<span class="go">目标系统：ubuntu:jammy（基于 Debian 的供应商系统）</span>
+<span class="go">正在确定 glibc 版本... 完成</span>
+<span class="go">目标 glibc 版本：2.35</span>
+<span class="go">目标 Python 版本：3.10</span>
 
-<span class="go">[helloworld] Updating application code...</span>
-<span class="go">Installing src/helloworld... done</span>
+<span class="go">[helloworld] 正在更新应用程序代码...</span>
+<span class="go">正在安装 src/helloworld... 完成</span>
 
-<span class="go">[helloworld] Removing unneeded app content...</span>
-<span class="go">Removing unneeded app bundle content... done</span>
+<span class="go">[helloworld] 移除不需要的应用程序内容...</span>
+<span class="go">移除不需要的应用程序包内容... 完成</span>
 
 
-<span class="go">[helloworld] Application updated.</span>
+<span class="go">[helloworld] 应用程序已更新。</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase update
 
-<span class="go">[helloworld] Updating application code...</span>
-<span class="go">Installing src/helloworld... done</span>
+<span class="go">[helloworld] 正在更新应用程序代码...</span>
+<span class="go">正在安装 src/helloworld... 完成</span>
 
-<span class="go">[helloworld] Removing unneeded app content...</span>
-<span class="go">Removing unneeded app bundle content... done</span>
+<span class="go">[helloworld] 正在移除不需要的应用程序内容...</span>
+<span class="go">正在移除不需要的应用程序包内容... 完成</span>
 
-<span class="go">[helloworld] Application updated.</span>
+<span class="go">[helloworld] 应用程序已更新。</span>
 </code></pre></div>
 </div>
 </div>
@@ -1744,17 +1744,17 @@ package<code>时使用</code>&ndash;adhoc-sign` 标志，以避免设置代码�
 <p>在文件顶部，在导入和 <code>class HelloWorld</code> 定义之间，添加一个实用程序方法，以根据所提供的名称值生成适当的问候语:</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">greeting</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">name</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;Hello, stranger&quot;</span>
+    <span class="k">return</span> <span class="s2">&quot;Hello, stranger&quot;</span>
 </code></pre></div>
 <p>然后，修改 <code>say_hello</code> 回调，以使用这个新的实用程序方法:</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
     <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-        <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-            <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
-            <span class="s2">&quot;Hi there!&quot;</span><span class="p">,</span>
-        <span class="p">)</span>
+ <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+ <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+ <span class="s2">&quot;你好！&quot;</span><span class="p">,</span>
+ <span class="p">)</span>
     <span class="p">)</span>
 </code></pre></div>
 <p>在开发模式下运行应用程序（使用 <code>briefcase dev</code>），以确认新逻辑是否有效；然后使用一条命令更新、构建和运行应用程序：</p>
@@ -1763,59 +1763,59 @@ package<code>时使用</code>&ndash;adhoc-sign` 标志，以避免设置代码�
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>-u
 
-<span class="go">[helloworld] Updating application code...</span>
-<span class="go">Installing src/helloworld... done</span>
+<span class="go">[helloworld] 更新应用程序代码...</span>
+<span class="go">安装 src/helloworld... 完成</span>
 
-<span class="go">[helloworld] Removing unneeded app content...</span>
-<span class="go">Removing unneeded app bundle content... done</span>
+<span class="go">[helloworld] 移除不需要的应用程序内容...</span>
+<span class="go">正在移除不需要的应用包内容... 完成</span>
 
-<span class="go">[helloworld] Application updated.</span>
+<span class="go">[helloworld] 应用程序已更新。</span>
 
-<span class="go">[helloworld] Building application...</span>
+<span class="go">[helloworld] 正在构建应用程序...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Built build/helloworld/macos/app/Hello World.app</span>
+<span class="go">[helloworld] 已构建 build/helloworld/macos/app/Hello World.app</span>
 
-<span class="go">[helloworld] Starting app...</span>
+<span class="go">[helloworld] 正在启动应用程序...</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>-u
 
-<span class="go">[helloworld] Finalizing application configuration...</span>
-<span class="go">Targeting ubuntu:jammy (Vendor base debian)</span>
-<span class="go">Determining glibc version... done</span>
-<span class="go">Targeting glibc 2.35</span>
-<span class="go">Targeting Python3.10</span>
+<span class="go">[helloworld] 正在完成应用程序配置...</span>
+<span class="go">目标平台：ubuntu:jammy（基于 Debian 的供应商发行版）</span>
+<span class="go">检测 glibc 版本... 完成</span>
+<span class="go">目标 glibc 版本：2.35</span>
+<span class="go">目标 Python 版本：3.10</span>
 
-<span class="go">[helloworld] Updating application code...</span>
-<span class="go">Installing src/helloworld... done</span>
+<span class="go">[helloworld] 更新应用程序代码...</span>
+<span class="go">安装 src/helloworld... 完成</span>
 
-<span class="go">[helloworld] Removing unneeded app content...</span>
-<span class="go">Removing unneeded app bundle content... done</span>
+<span class="go">[helloworld] 移除不需要的应用程序内容...</span>
+<span class="go">移除不需要的应用包内容... 完成</span>
 
-<span class="go">[helloworld] Application updated.</span>
+<span class="go">[helloworld] 应用程序已更新。</span>
 
-<span class="go">[helloworld] Building application...</span>
+<span class="go">[helloworld] 构建应用程序...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Built build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld</span>
+<span class="go">[helloworld] 已构建 build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld</span>
 
-<span class="go">[helloworld] Starting app...</span>
+<span class="go">[helloworld] 启动应用程序...</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase run -u
 
-<span class="go">[helloworld] Updating application code...</span>
-<span class="go">Installing src/helloworld... done</span>
+<span class="go">[helloworld] 正在更新应用程序代码...</span>
+<span class="go">正在安装 src/helloworld... 完成</span>
 
-<span class="go">[helloworld] Removing unneeded app content...</span>
-<span class="go">Removing unneeded app bundle content... done</span>
+<span class="go">[helloworld] 正在移除不需要的应用内容...</span>
+<span class="go">正在移除不需要的应用包内容... 完成</span>
 
-<span class="go">[helloworld] Application updated.</span>
+<span class="go">[helloworld] 应用程序已更新。</span>
 
-<span class="go">[helloworld] Starting app...</span>
+<span class="go">[helloworld] 正在启动应用...</span>
 </code></pre></div>
 </div>
 </div>

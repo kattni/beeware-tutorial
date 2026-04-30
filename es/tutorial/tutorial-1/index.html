@@ -59,7 +59,7 @@
       
       
       <link rel="icon" href="../../assets/images/brutus-256.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -406,7 +406,7 @@ aria-label="Cabecera"
 </div>
       
     
-  </nav>
+    </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -705,10 +705,10 @@ aria-label="Cabecera"
 </li>
       
         <li class="md-nav__item">
-  <a href="#crear-un-nuevo-proyecto" class="md-nav__link">
+  <a href="#arrancar-un-proyecto-nuevo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Crear un nuevo proyecto
+        Arrancar un proyecto nuevo
       
     </span>
   </a>
@@ -716,10 +716,10 @@ aria-label="Cabecera"
 </li>
       
         <li class="md-nav__item">
-  <a href="#ejecutar-la-aplicacion-en-modo-desarrollador" class="md-nav__link">
+  <a href="#ejecute-la-aplicacion-en-modo-desarrollador" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ejecutar la aplicación en modo desarrollador
+        Ejecute la aplicación en modo desarrollador
       
     </span>
   </a>
@@ -864,7 +864,7 @@ aria-label="Cabecera"
 
   <!-- Typeset title -->
   
-    Tutorial 4 - Actualización de la aplicación
+    Tutorial 4 - Actualizar tu aplicación
   
 
 
@@ -1085,7 +1085,7 @@ aria-label="Cabecera"
 
   <!-- Typeset title -->
   
-    Tutorial 5 - Para móviles: iOS
+    Tutorial 5 - Movilidad: iOS
   
 
 
@@ -1232,7 +1232,7 @@ aria-label="Cabecera"
 
   <!-- Typeset title -->
   
-    Tutorial 8 - Suavizar
+    Tutorial 8 - Suavizarlo
   
 
 
@@ -1606,10 +1606,10 @@ aria-label="Cabecera"
 </li>
       
         <li class="md-nav__item">
-  <a href="#crear-un-nuevo-proyecto" class="md-nav__link">
+  <a href="#arrancar-un-proyecto-nuevo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Crear un nuevo proyecto
+        Arrancar un proyecto nuevo
       
     </span>
   </a>
@@ -1617,10 +1617,10 @@ aria-label="Cabecera"
 </li>
       
         <li class="md-nav__item">
-  <a href="#ejecutar-la-aplicacion-en-modo-desarrollador" class="md-nav__link">
+  <a href="#ejecute-la-aplicacion-en-modo-desarrollador" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ejecutar la aplicación en modo desarrollador
+        Ejecute la aplicación en modo desarrollador
       
     </span>
   </a>
@@ -1661,8 +1661,8 @@ aria-label="Cabecera"
 <h2 id="instalar-las-herramientas-beeware">Instalar las herramientas BeeWare<a class="headerlink" href="#instalar-las-herramientas-beeware" title="Permanent link">&para;</a></h2>
 <p>En primer lugar, tenemos que instalar <strong>Briefcase</strong>. Briefcase es una
 herramienta de BeeWare que se puede utilizar para empaquetar su aplicación para
-la distribución a los usuarios finales - pero también se puede utilizar para
-arrancar un nuevo proyecto. Asegúrate de que estás en el directorio
+la distribución a los usuarios finales — pero también se puede utilizar para
+arrancar un proyecto nuevo. Asegúrate de que estás en el directorio
 <code>beeware-tutorial</code> que creaste en <a href="../tutorial-0/">Tutorial 0</a>, con el entorno
 virtual <code>beeware-venv</code> activado, y ejecuta:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS</label><label for="__tabbed_1_2">Linux</label><label for="__tabbed_1_3">Windows</label></div>
@@ -1677,7 +1677,7 @@ virtual <code>beeware-venv</code> activado, y ejecuta:</p>
 <div class="admonition">
 <p class="admonition-title">Posibles errores durante la instalación</p>
 <p>Si aparecen errores durante la instalación, es casi seguro que se deba a que no
-se han instalado algunos de los requisitos del sistema. Asegúrate de haber
+se han instalado algunos de los requisitos del sistema. Asegúrate de tener
 <a class="autorefs autorefs-internal" title="Instalar dependencias" href="../tutorial-0/#install-dependencies">instalado todos los prerrequisitos de la plataforma</a>.</p>
 </div>
 </div>
@@ -1689,16 +1689,16 @@ se han instalado algunos de los requisitos del sistema. Asegúrate de haber
 <p>Es importante que utilices <code>python -m pip</code>, en lugar de <code>pip</code>. Briefcase
 necesita asegurarse de que tiene una versión actualizada de <code>pip</code> y
 <code>setuptools</code>, y una invocación de <code>pip</code> no puede auto-actualizarse. Si quieres
-saber más, <a href="https://snarky.ca/why-you-should-use-python-m-pip/">Brett Cannon tiene una entrada de blog detallada sobre el
-problema</a>.</p>
+saber más, <a href="https://snarky.ca/why-you-should-use-python-m-pip/">Brett Cannon tiene una entrada de blog detallada sobre la
+incidencia</a>.</p>
 </div>
 </div>
 </div>
 </div>
-<h2 id="crear-un-nuevo-proyecto">Crear un nuevo proyecto<a class="headerlink" href="#crear-un-nuevo-proyecto" title="Permanent link">&para;</a></h2>
-<p>¡Empecemos nuestro primer proyecto BeeWare! Vamos a utilizar el comando <code>new</code> de
-Briefcase para crear una aplicación llamada <strong>Hello World</strong>. Ejecute lo
-siguiente desde su símbolo del sistema:</p>
+<h2 id="arrancar-un-proyecto-nuevo">Arrancar un proyecto nuevo<a class="headerlink" href="#arrancar-un-proyecto-nuevo" title="Permanent link">&para;</a></h2>
+<p>¡Empecemos nuestro primer proyecto BeeWare! Vamos a utilizar el comando <code>new</code>
+del Portafolio para crear una aplicación llamada <strong>Hello World</strong>. Ejecuta lo
+siguiente desde su intérprete del comando:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">macOS</label><label for="__tabbed_2_2">Linux</label><label for="__tabbed_2_3">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1715,37 +1715,37 @@ siguiente desde su símbolo del sistema:</p>
 </div>
 </div>
 </div>
-<p>Briefcase nos pedirá algunos detalles de nuestra nueva aplicación. Para los
+<p>El portafolio nos pedirá algunos detalles de nuestra aplicación nueva. Para los
 propósitos de este tutorial, utilice lo siguiente:</p>
 <ul>
-<li><strong>Nombre Formal</strong> - Acepta el valor por defecto: <code>Hola Mundo</code>.</li>
-<li><strong>Nombre de la aplicación</strong> - Acepta el valor por defecto: <code>helloworld</code>.</li>
-<li><strong>Paquete</strong> - Si tiene su propio dominio, introdúzcalo en orden inverso. (Por
+<li><strong>Nombre Formal</strong> — Acepta el valor por defecto: <code>Hola Mundo</code>.</li>
+<li><strong>Nombre de aplicación</strong> — Acepta el valor por defecto: <code>helloworld</code>.</li>
+<li><strong>Paquete</strong> — Si tiene su propio dominio, introdúzcalo en orden inverso. (Por
   ejemplo, si posee el dominio "cupcakes.com", introduzca <code>com.cupcakes</code> como
   paquete). Si no posee su propio dominio, acepte el paquete predeterminado
   (<code>com.ejemplo</code>).</li>
-<li><strong>Nombre del proyecto</strong> - Acepte el valor por defecto: <code>Hola Mundo</code>.</li>
-<li><strong>Descripción</strong> - Acepte el valor por defecto (o, si quiere ser realmente
+<li><strong>Nombre del proyecto</strong> — Acepte el valor por defecto: <code>Hola Mundo</code>.</li>
+<li><strong>Descripción</strong> — Acepte el valor por defecto (o, si quiere ser realmente
   creativo, invente su propia descripción)</li>
-<li><strong>Autor</strong> - Escriba aquí su propio nombre.</li>
-<li><strong>Correo electrónico del autor</strong> - Introduzca su propia dirección de correo
+<li><strong>Autor</strong> — Introduzca aquí su propio nombre.</li>
+<li><strong>Correo electrónico del autor</strong> — Introduzca su propia dirección de correo
   electrónico. Se utilizará en el archivo de configuración, en el texto de ayuda
   y en cualquier lugar donde se requiera un correo electrónico al enviar la
   aplicación a una tienda de aplicaciones.</li>
-<li><strong>URL</strong> - La URL de la página de destino de su aplicación. De nuevo, si es
-  dueño de su propio dominio, introduzca una URL en ese dominio (incluyendo el
-  <code>https://</code>). Si no, acepta la URL por defecto
+<li><strong>URL de aplicación</strong> — La URL de la página de destino para su aplicación. De
+  nuevo, si es dueño de su propio dominio, introduzca una URL en ese dominio
+  (incluyendo el <code>https://</code>). En otro caso, tan solo acepta la URL por defecto
   (<code>https://example.com/helloworld</code>). No es necesario que esta URL exista
-  realmente (por ahora); sólo se utilizará si publicas tu aplicación en una
+  realmente (por ahora); sólo será utilizada si publicas tu aplicación en una
   tienda de aplicaciones.</li>
-<li><strong>Licencia</strong> - Acepta la licencia por defecto (BSD). Sin embargo, esto no
-  afectará en nada al funcionamiento del tutorial, así que si tienes
+<li><strong>Licencia de Proyecto</strong> — Acepta la licencia por defecto (BSD). Sin embargo,
+  esto no afectará en nada al funcionamiento del tutorial, así que si tienes
   sentimientos particularmente fuertes sobre la elección de la licencia,
   siéntete libre de elegir otra licencia.</li>
-<li><strong>GUI framework</strong> - Acepte la opción por defecto, Toga (el propio conjunto de
-  herramientas GUI de BeeWare).</li>
+<li><strong>IGU de marco de trabajo</strong> — Acepte la opción por defecto, Toga (el propio
+  conjunto de herramientas IGU de BeeWare).</li>
 </ul>
-<p>Briefcase generará entonces un esqueleto de proyecto para que lo utilices. Si
+<p>Briefcase entonces generará un esqueleto de proyecto para que lo utilices. Si
 has seguido este tutorial hasta ahora, y has aceptado los valores por defecto
 tal y como se describen, tu sistema de archivos debería parecerse a:</p>
 <div class="highlight"><pre><span></span><code>beeware-tutorial/
@@ -1758,41 +1758,41 @@ tal y como se describen, tu sistema de archivos debería parecerse a:</p>
     ├── README.rst
     ├── src/
     │   └── helloworld/
-    │       ├── app.py
-    │       ├── __init__.py
-    │       ├── __main__.py
-    │       └── resources/
-    │           └── README
+    │ ├── app.py
+    │ ├── __init__.py
+    │ ├── __main__.py
+    │ └── resources/
+    │ └── README
     └── tests/
         ├── helloworld.py
-        ├── __init__.py
-        └── test_app.py
+ ├── __init__.py
+ └── test_app.py
 </code></pre></div>
-<p>Este esqueleto es en realidad una aplicación en pleno funcionamiento sin añadir
-nada más. La carpeta <code>src</code> contiene todo el código de la aplicación, la carpeta
-<code>tests</code> contiene un conjunto de pruebas iniciales, y el archivo <code>pyproject.toml</code>
-describe cómo empaquetar la aplicación para su distribución. Si abres
-<code>pyproject.toml</code> en un editor, verás los detalles de configuración que acabas de
-proporcionar a Briefcase.</p>
-<p>Ahora que tenemos una aplicación stub, podemos utilizar Briefcase para ejecutar
-la aplicación.</p>
-<h2 id="ejecutar-la-aplicacion-en-modo-desarrollador">Ejecutar la aplicación en modo desarrollador<a class="headerlink" href="#ejecutar-la-aplicacion-en-modo-desarrollador" title="Permanent link">&para;</a></h2>
-<p>Entra en el directorio del proyecto <code>helloworld</code> y dile a briefcase que inicie
-el proyecto en modo desarrollador (o <code>dev</code>):</p>
+<p>Este esqueleto es en realidad una aplicación completamente funcional sin
+necesidad de añadir nada más. La carpeta <code>src</code> contiene todo el código de la
+aplicación, la carpeta <code>tests</code> contiene un conjunto de pruebas iniciales, y el
+archivo <code>pyproject.toml</code> describe cómo empaquetar la aplicación para su
+distribución. Si abres <code>pyproject.toml</code> en un editor, verás los detalles de
+configuración que acabas de proporcionar al Portafolio.</p>
+<p>Ahora que tenemos un esbozo de aplicación, podemos utilizar Briefcase para
+ejecutar la aplicación.</p>
+<h2 id="ejecute-la-aplicacion-en-modo-desarrollador">Ejecute la aplicación en modo desarrollador<a class="headerlink" href="#ejecute-la-aplicacion-en-modo-desarrollador" title="Permanent link">&para;</a></h2>
+<p>Entra en el directorio del proyecto <code>helloworld</code> y dile al portafolio que inicie
+el proyecto en modo Desarrollador (o <code>dev</code>):</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS</label><label for="__tabbed_3_2">Linux</label><label for="__tabbed_3_3">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
 
-<span class="go">[helloworld] Activating dev environment...</span>
+<span class="go">[helloworld] Activando el entorno de desarrollo...</span>
 <span class="go">...</span>
-<span class="go">Creating virtual environment (dev.cpython-313-darwin)... done</span>
+<span class="go">Creando entorno virtual (dev.cpython-313-darwin)... hecho</span>
 
-<span class="go">[hello-world] Installing requirements...</span>
+<span class="go">[hello-world] Instalando requisitos...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] Iniciando en modo dev...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>
@@ -1800,14 +1800,14 @@ el proyecto en modo desarrollador (o <code>dev</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
 
-<span class="go">[helloworld] Activating dev environment...</span>
+<span class="go">[helloworld] Activando el entorno de desarrollo...</span>
 <span class="go">...</span>
-<span class="go">Creating virtual environment (dev.cpython-313-x86_64-linux-gnu)... done</span>
+<span class="go">Creando entorno virtual (dev.cpython-313-x86_64-linux-gnu)... hecho</span>
 
-<span class="go">[hello-world] Installing requirements...</span>
+<span class="go">[hello-world] Instalando requisitos...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] Iniciando en modo dev...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>
@@ -1815,70 +1815,77 @@ el proyecto en modo desarrollador (o <code>dev</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span><span class="k">cd</span> helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev
 
-<span class="go">[helloworld] Activating dev environment...</span>
+<span class="go">[helloworld] Activando el entorno de desarrollo...</span>
 <span class="go">...</span>
-<span class="go">Creating virtual environment (dev.cp313-win_amd64)... done</span>
+<span class="go">Creando entorno virtual (dev.cp313-win_amd64)... hecho</span>
 
-<span class="go">[hello-world] Installing requirements...</span>
+<span class="go">[hello-world] Instalando requisitos...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] Iniciando en modo dev...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>
 </div>
 </div>
-<p>Esto debería abrir una ventana GUI:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">macOS</label><label for="__tabbed_4_2">Linux</label><label for="__tabbed_4_3">Windows</label></div>
+<p>Esto debería abrir una ventana IGU:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:1"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<figure>
 <p><a href="../../images/macOS/tutorial-1.png">Tutorial Hola Mundo 1 ventana, en macOS</a></p>
-<figcaption></figcaption>
-</figure>
+<p>/// subtítulo</p>
 </div>
+</div>
+</div>
+<p>///</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:1"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Linux</label></div>
+<div class="tabbed-content">
 <div class="tabbed-block">
-<figure>
 <p><img alt="Tutorial Hola Mundo 1 ventana, en Linux" src="../../images/linux/tutorial-1.png" /></p>
-<figcaption></figcaption>
-</figure>
+<p>/// subtítulo</p>
+</div>
+</div>
+</div>
 <div class="admonition">
-<p class="admonition-title">Posibles errores al ejecutar «briefcase dev»</p>
+<p class="admonition-title">Posibles errores al ejecutar <code>briefcase dev</code></p>
 <p>Si obtienes un error al ejecutar <code>briefcase dev</code>, es casi seguro que se debe a
-que algunos de los requisitos del sistema no se han instalado. Asegúrate de
+que no se han instalado algunos de los requisitos del sistema. Asegúrate de
 haber <a class="autorefs autorefs-internal" title="Instalar dependencias" href="../tutorial-0/#install-dependencies">instalado todos los requisitos previos de la
 plataforma</a>; el mensaje de error que recibas debería
-indicarte qué paquetes faltan.</p>
+indicarte cuáles paquetes faltan.</p>
 </div>
-</div>
+<p>///</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:1"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Windows</label></div>
+<div class="tabbed-content">
 <div class="tabbed-block">
-<figure>
 <p><img alt="Tutorial Hola Mundo 1 ventana, en Windows" src="../../images/windows/tutorial-1.png" /></p>
-<figcaption></figcaption>
-</figure>
+<p>/// subtítulo</p>
+</div>
+</div>
+</div>
 <div class="admonition">
 <p class="admonition-title">Requisitos no válidos o pip incapaz de conectarse</p>
-<p>Si se encuentra con el error:</p>
-<div class="highlight"><pre><span></span><code><span class="go">Unable to install requirements. This may be because one of your</span>
-<span class="go">requirements is invalid, or because pip was unable to connect</span>
-<span class="go">to the PyPI server.</span>
+<p>Si se encuentra el error:</p>
+<div class="highlight"><pre><span></span><code><span class="go">No se han podido instalar los requisitos. Esto puede deberse a que alguno de tus</span>
+<span class="go">requisitos no es válido o a que pip no ha podido conectarse</span>
+<span class="go">al servidor PyPI.</span>
 </code></pre></div>
 <p>Confirme que está ejecutando una <a class="autorefs autorefs-internal" title="Instalar Python" href="../tutorial-0/#install-python">versión de python compatible con este
 tutorial</a>.</p>
-<p>Si tu versión de python <em>no</em> es una versión soportada, tendrás que reiniciar el
+<p>Si tu versión de python <em>no</em> es una versión mantenida, tendrás que reiniciar el
 tutorial.</p>
 </div>
-</div>
-</div>
-</div>
-<p>Pulsa el botón de cerrar (o selecciona Salir en el menú de la aplicación), ¡y ya
-está! Enhorabuena - ¡acabas de escribir una aplicación nativa e independiente en
+<p>///</p>
+<p>Cierre la aplicación — o bien presionando el botón cerrar en la ventana de
+aplicación, seleccionando Salir desde el menú de aplicación, o bien tecleando
+<strong>Ctrl+C</strong> en el terminal donce ejecutó <code>briefcase dev</code> — y está hecho!
+Felicidades — ¡acabas de escribir una aplicación nativa e independiente en
 Python!</p>
 <h2 id="siguientes-pasos">Siguientes pasos<a class="headerlink" href="#siguientes-pasos" title="Permanent link">&para;</a></h2>
 <p>Ahora tenemos una aplicación que funciona, ejecutándose en modo desarrollador.
 Ahora podemos añadir algo de lógica propia para hacer que nuestra aplicación
-haga algo un poco más interesante. En <a href="../tutorial-2/">Tutorial 2</a>, pondremos una
-interfaz de usuario más útil en nuestra aplicación.</p>
+haga algo un poco más interesante. En el <a href="../tutorial-2/">Tutorial 2</a>, pondremos
+una interfaz de usuario más útil en nuestra aplicación.</p>
 
 
 

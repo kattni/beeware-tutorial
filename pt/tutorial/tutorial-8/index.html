@@ -59,7 +59,7 @@
       
       
       <link rel="icon" href="../../assets/images/brutus-256.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -406,7 +406,7 @@ aria-label="Cabeçalho"
 </div>
       
     
-  </nav>
+    </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -1709,47 +1709,46 @@ muitos detalhes de baixo nível, como redirecionamento de URL, sessões,
 autenticação e codificação de carga útil. Como um "usuário normal de navegador",
 você provavelmente está acostumado a considerar esses detalhes como garantidos,
 pois o navegador os gerencia para você.</p>
-<p>Como resultado, as pessoas desenvolveram bibliotecas de terceiros que envolvem
-as APIs incorporadas e fornecem uma API mais simples que se aproxima da
-experiência cotidiana do navegador. Vamos usar uma dessas bibliotecas para
-acessar a API {JSON} uma biblioteca chamada
-<a href="https://www.python-httpx.org"><code>httpx</code></a>. O Briefcase usa a <code>httpx</code> internamente,
-portanto, ela já está em seu ambiente local - não é necessário instalá-la
-separadamente para usá-la aqui.</p>
-<p>Vamos adicionar uma chamada de API <code>httpx</code> ao nosso aplicativo. Modifique a
-configuração <code>requires</code> em nosso <code>pyproject.toml</code> para incluir o novo requisito:</p>
+<p>Como resultado, foram desenvolvidas bibliotecas de terceiros que envolvem as
+APIs integradas e fornecem uma API mais simples, mais próxima da experiência
+diária do navegador. Vamos usar uma dessas bibliotecas — uma biblioteca chamada
+<a href="https://www.python-httpx.org"><code>httpx</code></a> — para acessar uma API simples.</p>
+<p>Vamos adicionar uma chamada de API <code>httpx</code> ao nosso aplicativo. Primeiro, assim
+como fizemos com <code>faker</code> na etapa anterior, precisamos informar ao briefcase
+para instalar (tutorial-7.md) quando ele compilar nosso aplicativo. Modifique a
+configuração <code>httpx</code> em nosso <code>requires</code> para incluir o novo requisito:</p>
 <div class="highlight"><pre><span></span><code><span class="n">requires</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">&quot;faker&quot;</span><span class="p">,</span>
     <span class="s2">&quot;httpx&quot;</span><span class="p">,</span>
 <span class="p">]</span>
 </code></pre></div>
 <p>Adicione uma importação na parte superior do <code>app.py</code> para importar o <code>httpx</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
+<div class="highlight"><pre><span></span><code><span class="n">importar</span> <span class="n">httpx</span>
 </code></pre></div>
 <p>Para tornar nosso tutorial assíncrono, modifique o manipulador de eventos
 <code>say_hello()</code> para que ele tenha a seguinte aparência:</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
     <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
     <span class="k">with</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://tutorial.beeware.org/tutorial/message.json&quot;</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://tutorial.beeware.org/tutorial/message.json&quot;</span><span class="p">)</span>
 
     <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-        <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-            <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
-            <span class="sa">f</span><span class="s2">&quot;A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">&#39;body&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-        <span class="p">)</span>
+ <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+ <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+ <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+ <span class="sa">f</span><span class="s2">&quot;Uma mensagem de </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">&#39;body&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+ <span class="p">)</span>
     <span class="p">)</span>
 </code></pre></div>
 <p>Isso alterará a chamada de retorno <code>say_hello()</code> para que, quando for chamada,
 ela o faça:</p>
 <ul>
-<li>faça uma solicitação GET na API do espaço reservado JSON para obter o post 42;</li>
+<li>faça uma solicitação GET na API do tutorial para recuperar uma mensagem;</li>
 <li>decodificar a resposta como JSON;</li>
-<li>extrair o corpo da postagem; e</li>
-<li>incluir o corpo dessa postagem como o texto da caixa de diálogo "mensagem", no
-  lugar do texto gerado pelo Faker.</li>
+<li>extrair o corpo da mensagem; e</li>
+<li>inclua o corpo dessa mensagem como o texto da caixa de diálogo, no lugar do
+  texto gerado pelo Faker.</li>
 </ul>
 <p>Vamos executar nosso aplicativo atualizado no modo de desenvolvedor do Briefcase
 para verificar se a alteração funcionou. Como adicionamos um novo requisito,
@@ -1760,9 +1759,9 @@ usando o argumento <code>-r</code>:</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">[helloworld] Instalando os pré-requisitos...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] Iniciando no modo de desenvolvimento...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Ao inserir um nome e pressionar o botão, você verá uma caixa de diálogo
@@ -1776,9 +1775,9 @@ macOS" src="../../images/macOS/tutorial-8.png" /></p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">[helloworld] Instalando os pré-requisitos...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] Iniciando no modo de desenvolvimento...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Ao inserir um nome e pressionar o botão, você verá uma caixa de diálogo
@@ -1792,9 +1791,9 @@ Linux" src="../../images/linux/tutorial-8.png" /></p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev -r
 
-<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">[helloworld] Instalando pré-requisitos...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] Iniciando no modo de desenvolvimento...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Ao inserir um nome e pressionar o botão, você verá uma caixa de diálogo
@@ -1831,7 +1830,7 @@ como funciona um aplicativo de GUI. Os detalhes variam de acordo com a
 plataforma, mas os conceitos de alto nível são os mesmos, independentemente da
 plataforma ou do ambiente de GUI que você estiver usando.</p>
 <p>Um aplicativo de GUI é, basicamente, um único loop que se parece com:</p>
-<div class="highlight"><pre><span></span><code><span class="k">while</span> <span class="ow">not</span> <span class="n">app</span><span class="o">.</span><span class="n">quit_requested</span><span class="p">():</span>
+<div class="highlight"><pre><span></span><code><span class="n">enquanto</span> <span class="n">não</span> <span class="k">for</span> <span class="n">app</span><span class="o">.</span><span class="n">quit_requested</span><span class="p">():</span>
     <span class="n">app</span><span class="o">.</span><span class="n">process_events</span><span class="p">()</span>
     <span class="n">app</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>
 </code></pre></div>
@@ -1897,15 +1896,15 @@ ferramentas e primitivas úteis para codificação assíncrona.</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
     <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">httpx</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://jsonplaceholder.typicode.com/posts/42&quot;</span><span class="p">)</span>
+ <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://jsonplaceholder.typicode.com/posts/42&quot;</span><span class="p">)</span>
 
     <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-        <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-            <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
-            <span class="sa">f</span><span class="s2">&quot;A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">&#39;body&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-        <span class="p">)</span>
+ <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+ <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+ <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+ <span class="sa">f</span><span class="s2">&quot;Uma mensagem de </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">&#39;body&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+ <span class="p">)</span>
     <span class="p">)</span>
 </code></pre></div>
 <p>Há apenas 4 alterações nesse código em relação à versão anterior:</p>

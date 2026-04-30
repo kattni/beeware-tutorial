@@ -59,7 +59,7 @@
       
       
       <link rel="icon" href="../../assets/images/brutus-256.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -406,7 +406,7 @@ aria-label="頁首"
 </div>
       
     
-  </nav>
+    </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -1692,10 +1692,10 @@ JSON 載荷。</p>
 <p>Python 標準函式庫包含了存取 API 所需的所有工具。然而，內建的 API 是非常低階的。它們是 HTTP 通訊協定的良好實作 -
 但需要使用者管理許多低階的細節，像是 URL
 重定向、會話、驗證和有效載荷編碼。身為「一般瀏覽器使用者」，您可能習慣將這些細節視為理所當然，因為瀏覽器會替您管理這些細節。</p>
-<p>因此，人們開發了第三方函式庫來包裝內建的 API，並提供更簡單的 API，更貼近日常的瀏覽器體驗。我們要使用其中一個函式庫來存取 {JSON}占位符 API -
-一个名为 <a href="https://www.python-httpx.org"><code>httpx</code></a> 的库。Briefcase 內部使用了
-<code>httpx</code>，所以它已經在您的本機環境中了 - 您不需要另外安裝就可以在這裡使用它。</p>
-<p>讓我們在應用程式中加入 <code>httpx</code> API 呼叫。修改我們的 <code>pyproject.toml</code> 中的 <code>requires</code> 設定，以包含新的需求：</p>
+<p>因此，開發者們創建了第三方函式庫，這些函式庫封裝了內建的 API，提供更簡潔的介面，使其更貼近日常瀏覽器的使用體驗。我們將使用其中一個函式庫——名為
+<a href="https://www.python-httpx.org"><code>httpx</code></a> 的函式庫——來存取一個簡單的 API。</p>
+<p>讓我們在應用程式中加入一個 <code>httpx</code> API 呼叫。首先，如同在 [前一步驟]<code>faker</code> 中處理 (tutorial-7.md) 的方式，我們需要告知
+briefcase 在建置應用程式時安裝 <code>httpx</code>。修改我們的 <code>requires</code> 設定檔中的 <code>pyproject.toml</code> 設定，加入新的需求：</p>
 <div class="highlight"><pre><span></span><code><span class="n">requires</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">&quot;faker&quot;</span><span class="p">,</span>
     <span class="s2">&quot;httpx&quot;</span><span class="p">,</span>
@@ -1708,23 +1708,23 @@ JSON 載荷。</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
     <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
     <span class="k">with</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://tutorial.beeware.org/tutorial/message.json&quot;</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://tutorial.beeware.org/tutorial/message.json&quot;</span><span class="p">)</span>
 
     <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-        <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-            <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
-            <span class="sa">f</span><span class="s2">&quot;A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">&#39;body&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-        <span class="p">)</span>
+ <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+ <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+ <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+ <span class="sa">f</span><span class="s2">&quot;來自 </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2"> 的訊息：</span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">&#39;body&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+ <span class="p">)</span>
     <span class="p">)</span>
 </code></pre></div>
 <p>這將會變更「say_hello()」回呼，因此當它被呼叫時，它將會：</p>
 <ul>
-<li>在 JSON 占位符 API 上進行 GET 請求，以取得 Post 42；</li>
+<li>向教學 API 發送 GET 請求以檢索訊息；</li>
 <li>將回應解碼成 JSON；</li>
-<li>提取文章的正文；以及</li>
-<li>包含該文章的正文作為「訊息」對話方塊的文字，以取代 Faker 產生的文字。</li>
+<li>提取郵件正文；以及</li>
+<li>將該訊息的主體內容作為對話框的文字，取代由 Faker 生成的文字。</li>
 </ul>
 <p>讓我們在 Briefcase 開發者模式中執行更新後的應用程式，檢查我們的變更是否成功。由於我們新增了新的需求，我們需要使用 <code>-r</code>
 參數告訴開發人員模式重新安裝需求：</p>
@@ -1733,9 +1733,9 @@ JSON 載荷。</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">[helloworld] 安裝所需套件...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] 啟動開發模式...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>當您輸入名稱並按下按鈕時，您應該會看到一個類似以下內容的對話框：</p>
@@ -1747,9 +1747,9 @@ JSON 載荷。</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">[helloworld] 安裝所需套件...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] 啟動開發模式...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>當您輸入名稱並按下按鈕時，您應該會看到一個類似以下內容的對話框：</p>
@@ -1761,9 +1761,9 @@ JSON 載荷。</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev -r
 
-<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">[helloworld] 安裝所需套件...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] 啟動開發模式...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>當您輸入名稱並按下按鈕時，您應該會看到一個類似以下內容的對話框：</p>
@@ -1786,7 +1786,7 @@ JSON 載荷。</p>
 <h2 id="gui-event-loop">GUI 事件循環(Event loop)<a class="headerlink" href="#gui-event-loop" title="Permanent link">&para;</a></h2>
 <p>為了理解為什麼會發生這種情況，我們需要深入研究 GUI 應用程式如何運作的細節。具體情況因平台而異；但無論您使用什麼平台或 GUI 環境，概念都是相同的。</p>
 <p>從根本上來說，GUI 應用程式是一個看起來像這樣的循環:</p>
-<div class="highlight"><pre><span></span><code><span class="k">while</span> <span class="ow">not</span> <span class="n">app</span><span class="o">.</span><span class="n">quit_requested</span><span class="p">():</span>
+<div class="highlight"><pre><span></span><code><span class="n">在</span> <span class="n">app</span><span class="o">.</span><span class="n">quit_requested</span><span class="p">()</span> <span class="n">未被呼叫期間</span><span class="err">：</span>
     <span class="n">app</span><span class="o">.</span><span class="n">process_events</span><span class="p">()</span>
     <span class="n">app</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>
 </code></pre></div>
@@ -1820,15 +1820,15 @@ handler執行時告訴應用程序，只要可以從中斷的地方恢復，就�
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
     <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">httpx</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://jsonplaceholder.typicode.com/posts/42&quot;</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://jsonplaceholder.typicode.com/posts/42&quot;</span><span class="p">)</span>
 
     <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-        <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-            <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
-            <span class="sa">f</span><span class="s2">&quot;A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">&#39;body&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-        <span class="p">)</span>
+ <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+ <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+ <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+ <span class="sa">f</span><span class="s2">&quot;來自 </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2"> 的訊息：</span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">&#39;body&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+ <span class="p">)</span>
     <span class="p">)</span>
 </code></pre></div>
 <p>與先前的版本相比，此程式碼僅發生了 4 處變更：</p>
